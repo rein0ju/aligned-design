@@ -1,34 +1,179 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Helping Artists Ask for Better Feedback | Raein Seo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Raein Seo’s interaction design case study on helping artists ask for feedback before posting.">
+<title>Helping Artists Ask for Better Feedback | Raein Seo</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9fc;color:#211934;font:1.0625rem/1.65 system-ui,sans-serif}main,header,footer{max-width:1080px;margin:auto;padding-inline:clamp(20px,5vw,64px)}header{padding-block:22px;display:flex;justify-content:space-between;gap:16px;font-size:.9rem}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#502e94;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.035em;margin:.15em 0 .4em}h1{font-size:clamp(3rem,8vw,6.15rem);max-width:850px}h2{font-size:clamp(2rem,5vw,3.35rem)}p{max-width:67ch}img{max-width:100%;display:block}figure{margin:0}figcaption{font-size:.9rem;margin-top:10px;color:#544969}section{padding-block:clamp(36px,7vw,78px);border-bottom:1px solid #d9d0e6}.hero{border:0;padding-top:45px}.hero p{font-size:1.25rem}.stage{background:#eae1f8;border-radius:22px;padding:clamp(20px,5vw,44px);margin-top:30px}.prototype-pair{display:grid;grid-template-columns:repeat(2,minmax(0,235px));justify-content:center;gap:12px}.prototype-pair img{width:100%;height:auto}.image-link{display:block;width:fit-content;max-width:100%}.image-link:focus-visible{outline:3px solid #7146b1;outline-offset:4px}.label,dt{font-size:.875rem;color:#623d9a;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.details,.split,.comparison{display:grid;gap:24px;grid-template-columns:1fr 1fr}.details{grid-template-columns:repeat(3,1fr);margin:26px 0 0}.details dd{margin:4px 0 0}.comparison{align-items:start;margin-top:24px}.comparison img{width:auto;max-height:430px;object-fit:contain;object-position:top left}.comparison .static-screen{width:min(100%,198px)}.note img{width:min(100%,250px)}blockquote{margin:24px 0 0;padding:14px 20px;border-left:4px solid #7146b1;background:#eee7f7;font-weight:650}footer{padding-block:30px}@media(max-width:620px){header{flex-direction:column}.details,.split{grid-template-columns:1fr}.comparison{gap:12px}.stage{margin-inline:-5px}}
+:root {
+  --ink:#211b2a; --muted:#5d5364; --paper:#fbfaf7; --line:#ded8d3;
+  --violet:#51328b; --lavender:#ece4f6; --peach:#f6dcc9;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+a { color:inherit; text-underline-offset:.24em; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--violet); outline-offset:5px; }
+.wrap { width:min(1120px, calc(100% - 2 * clamp(20px,6vw,72px))); margin-inline:auto; }
+header, footer { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:23px; }
+header { border-bottom:1px solid var(--line); }
+.brand { font-weight:760; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:clamp(10px,2vw,27px); font-size:.85rem; }
+nav a { text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+h1,h2 { font-family:Georgia,serif; font-weight:500; letter-spacing:-.045em; line-height:1.03; margin:0 0 .38em; text-wrap:balance; }
+h1 { font-size:clamp(2.9rem,6.2vw,6rem); }
+h2 { font-size:clamp(2rem,4.3vw,3.5rem); }
+p { margin:.8em 0 0; max-width:64ch; }
+figure, dl, dd { margin:0; }
+img { display:block; max-width:100%; height:auto; }
+figcaption { color:var(--muted); font-size:.9rem; line-height:1.5; margin-top:12px; }
+.kicker, dt { color:var(--violet); font-size:.76rem; text-transform:uppercase; font-weight:750; letter-spacing:.12em; }
+.cover { display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,5vw,75px); align-items:center; margin-top:32px; padding:clamp(24px,5vw,64px); background:var(--lavender); }
+.cover .kicker { margin:0 0 18px; }
+.cover .intro { color:#473c53; font-size:clamp(1rem,1.7vw,1.22rem); }
+.phones { display:grid; grid-template-columns:repeat(2,minmax(0,205px)); justify-content:center; align-items:start; gap:clamp(8px,1.4vw,17px); }
+.phones img, .artifact img { border-radius:9px; box-shadow:0 6px 16px #211b2a17; }
+.cover figcaption { text-align:center; }
+.image-link { display:block; width:fit-content; max-width:100%; }
+.overview { display:grid; grid-template-columns:1fr 1fr; gap:clamp(25px,6vw,85px); padding-block:clamp(38px,6vw,72px); }
+.overview h2 { font-size:clamp(1.7rem,3vw,2.5rem); }
+.details { border-left:1px solid var(--line); padding-left:clamp(18px,4vw,45px); }
+.details div + div { margin-top:13px; }
+.details dd { font-size:.91rem; margin-top:3px; }
+.chapter { border-top:1px solid var(--line); padding-block:clamp(36px,6vw,76px); display:grid; grid-template-columns:minmax(105px, 1fr) minmax(0,5fr); gap:clamp(15px,3vw,42px); }
+.chapter > .kicker { margin-top:.65em; }
+.split { display:grid; grid-template-columns:1.45fr 1fr; gap:clamp(20px,4vw,50px); align-items:center; }
+.note { justify-self:center; }
+.note img { width:min(100%,245px); }
+.prompt { margin:30px 0 0; padding:20px 24px; background:var(--peach); font-family:Georgia,serif; font-size:clamp(1.23rem,2.5vw,1.85rem); line-height:1.35; }
+.evolution { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:28px; }
+.artifact { display:flex; flex-direction:column; }
+.artifact .mat { display:grid; place-items:center; background:#f1eee9; height:clamp(200px,30vw,360px); padding:12px; }
+.artifact .mat a { display:grid; place-items:center; width:100%; height:100%; }
+.artifact img { width:auto; max-height:calc(clamp(200px,30vw,360px) - 24px); object-fit:contain; }
+.artifact strong { display:block; color:var(--ink); }
+.solution { margin-top:24px; padding:clamp(16px,4vw,36px); background:var(--lavender); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,4vw,40px); align-items:center; }
+.solution dl div + div { margin-top:15px; padding-top:15px; border-top:1px solid #d4c5e5; }
+.solution dd { margin-top:3px; font-size:.92rem; }
+footer { border-top:1px solid var(--line); font-size:.85rem; }
+@media (max-width:740px) {
+  .cover,.overview,.chapter,.split,.solution { grid-template-columns:1fr; }
+  .chapter { gap:8px; }
+  .details { border-left:0; border-top:1px solid var(--line); padding:20px 0 0; }
+  .note { justify-self:start; }
+}
+@media (max-width:510px) {
+  header { align-items:flex-start; flex-direction:column; }
+  .evolution { grid-template-columns:1fr; gap:24px; }
+  .artifact .mat { height:300px; }
+  .artifact img { max-height:276px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
-<header><strong>Raein Seo</strong><nav aria-label="Sections"><a href="#research">Research</a><a href="#design">Design</a><a href="#reflection">Reflection</a></nav></header>
-<main>
-<section class="hero">
-<div class="label">LIS 470 · Interaction Design Studio</div>
-<h1>Helping artists ask for better feedback</h1>
-<p>A posting flow that helps artists prepare their work, ask a specific question, and decide who sees the post.</p>
-<figure class="stage"><div class="prototype-pair"><a class="image-link" href="edit-photo.png"><img src="edit-photo.png" width="402" height="874" alt="Open the full-size Edit Photo screen"></a><a class="image-link" href="add-caption.png"><img src="add-caption.png" width="402" height="874" alt="Open the full-size Add Caption screen"></a></div><figcaption>Final prototype. The same artwork stays visible as the artist moves from editing to writing a caption.</figcaption></figure>
-<dl class="details"><div><dt>My role</dt><dd>Photo editing, caption design, and Figma prototyping</dd></div><div><dt>Team</dt><dd>Aligned Design · Raein Seo, Antonio Clark, Hana James, and Sarah Korosi</dd></div><div><dt>Project</dt><dd>Fall 2026 group project</dd></div></dl>
-</section>
-<section id="research">
-<div class="label">Research</div><h2>Who do artists ask before they post?</h2>
-<div class="split"><div><p>Our team chose to study artwork sharing because we could observe it directly and explore how one posting flow might support both personal expression and constructive critique.</p>
-<p>I observed how artists selected photos, wrote captions, and asked for feedback. One participant rewrote their caption twice and avoided asking for critique publicly. Another exported two crops, then asked a group chat which version worked better. Their Instagram preview also cut off part of the photo. These moments showed me that artists make decisions about how their work looks, what to ask, and who to ask before they publish.</p></div>
-<figure class="note"><a class="image-link" href="research-note.png"><img src="research-note.png" alt="Research note about a participant asking a group chat which crop was stronger"></a><figcaption>A participant asked a group chat to compare two crops.</figcaption></figure></div>
-<blockquote>How might we make our app convenient to use and ensure users’ posts reach their intended audiences?</blockquote>
-</section>
-<section id="design">
-<div class="label">Design evolution</div><h2>Keep the artwork visible as the artist writes</h2>
-<p>Our team made audience selection part of posting because participants differed in how publicly they wanted to share and receive critique. My part of the flow focused on preparing the image and giving the audience a specific question to answer.</p>
-<p>My paper sketch placed a thumbnail beside the caption. In the static mockup, I gave the image more space above the caption so artists could refer to details as they wrote. I also replaced the sketch’s <strong>Next</strong> label with <strong>Choose Audience</strong> to make the following step explicit.</p>
-<div class="comparison"><figure><a class="image-link" href="paper-wireframe.png"><img src="paper-wireframe.png" alt="Hand-drawn Add Caption wireframe with a thumbnail beside the caption"></a><figcaption><strong>Paper wireframe.</strong> A compact preview sat beside the caption field.</figcaption></figure><figure><a class="image-link static-screen" href="static-caption.png"><img src="static-caption.png" alt="Static Add Caption mockup with a landscape preview above the caption"></a><figcaption><strong>Static mockup.</strong> A larger preview sits above the caption, followed by Choose Audience.</figcaption></figure></div>
-</section>
-<section><div class="label">Final design</div><h2>Ask a specific question before publishing</h2>
-<p>In <strong>Edit Photo</strong>, the large preview puts the artwork first, and filter thumbnails let artists compare treatments side by side. In <strong>Add Caption</strong>, the artwork remains visible while the artist writes. I used the same abstract piece as the team’s feedback screens and added a sample question about what draws the viewer’s eye first, so the prototype demonstrates a specific feedback request.</p>
-<p><strong>Choose Audience</strong> shows that artists can decide who sees the post before publishing. The team’s <strong>Give Feedback</strong> screen then gives reviewers prompts about what works, what could improve, and what stands out. I connected Edit Photo to Add Caption and verified the transition in Figma’s Present mode.</p></section>
-<section id="reflection"><div class="label">Reflection</div><h2>Useful feedback starts with knowing who to ask</h2>
-<p>I learned that artists can want critique and still prefer to ask for it in a familiar setting. I also learned that using the same artwork throughout a prototype makes it easier to see how screens designed by different teammates support one task.</p>
-<p>In a future usability test, I would ask artists to draft a feedback request, choose an audience, and explain who they expect to see the post. Their answers would help me assess whether the audience decision is as clear as I intended.</p></section>
-</main><footer>Raein Seo · Aligned Design</footer></html>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top">Raein Seo</a>
+  <nav aria-label="Case study sections">
+    <a href="#challenge">Challenge</a><a href="#process">Process</a><a href="#design">Final design</a><a href="#reflection">Reflection</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="cover" aria-labelledby="title">
+    <div>
+      <p class="kicker">Aligned Design · LIS 470</p>
+      <h1 id="title">Helping artists ask for better feedback</h1>
+      <p class="intro">A posting flow that helps artists prepare their work, ask a specific question, and choose who sees it.</p>
+    </div>
+    <figure>
+      <div class="phones">
+        <a class="image-link" href="edit-photo.png"><img src="edit-photo.png" width="402" height="874" alt="Edit Photo screen with an artwork preview and filter options"></a>
+        <a class="image-link" href="add-caption.png"><img src="add-caption.png" width="402" height="874" alt="Add Caption screen showing the artwork, a sample caption, and Choose Audience"></a>
+      </div>
+      <figcaption>Edit Photo and Add Caption in the final prototype. Select either screen for a closer look.</figcaption>
+    </figure>
+  </section>
+  <section class="overview" aria-labelledby="overview">
+    <div>
+      <h2 id="overview">Project overview</h2>
+      <p>For our Interaction Design Studio group project, we chose to study how artists share work because we could observe the activity directly. We designed a platform where artists could share their work for personal expression or invite constructive feedback.</p>
+    </div>
+    <dl class="details">
+      <div><dt>My contribution</dt><dd>Contextual inquiry, Edit Photo and Add Caption design, and Figma prototyping</dd></div>
+      <div><dt>Collaborators</dt><dd>Antonio Clark, Hana James, and Sarah Korosi</dd></div>
+      <div><dt>Project</dt><dd>UW–Madison · LIS 470 · Fall 2026</dd></div>
+    </dl>
+  </section>
+  <section class="chapter" id="challenge">
+    <div class="kicker">Challenge</div>
+    <div>
+      <h2>Who do artists ask before they post?</h2>
+      <div class="split">
+        <div>
+          <p>I watched participants select photos, write captions, and ask for input. One rewrote their caption twice and avoided requesting critique publicly. Another exported two crops and asked a group chat which was stronger. Their Instagram preview also cut off part of the photo.</p>
+          <p>Those moments showed me that preparing an artwork post involves deciding how the piece should look and who can give useful input.</p>
+        </div>
+        <figure class="note">
+          <a class="image-link" href="research-note.png"><img src="research-note.png" width="920" height="920" loading="lazy" alt="My observation note records that participant two asked a group chat which crop was stronger"></a>
+          <figcaption>My field note from the group chat observation.</figcaption>
+        </figure>
+      </div>
+      <blockquote class="prompt">How might we make our app convenient to use and ensure users’ posts reach their intended audiences?</blockquote>
+    </div>
+  </section>
+  <section class="chapter" id="process">
+    <div class="kicker">Approach</div>
+    <div>
+      <h2>Keep the artwork in view as the artist writes</h2>
+      <p>Our team built audience selection into posting because participants differed in how publicly they wanted to share and receive critique. I focused on the steps leading up to that choice. A larger preview above the caption lets artists refer to a detail in the work, and <strong>Choose Audience</strong> names the decision coming next.</p>
+      <div class="evolution">
+        <figure class="artifact">
+          <div class="mat"><a class="image-link" href="paper-wireframe.png"><img src="paper-wireframe.png" width="927" height="1169" loading="lazy" alt="Hand-drawn caption wireframe with a small preview beside the caption"></a></div>
+          <figcaption><strong>Paper wireframe</strong> A thumbnail sat beside the caption. The button read “Next.”</figcaption>
+        </figure>
+        <figure class="artifact">
+          <div class="mat"><a class="image-link" href="static-caption.png"><img src="static-caption.png" width="402" height="874" loading="lazy" alt="Static Add Caption mockup with a landscape image above the caption area"></a></div>
+          <figcaption><strong>Static mockup</strong> I moved a larger preview above the caption and renamed the button.</figcaption>
+        </figure>
+        <figure class="artifact">
+          <div class="mat"><a class="image-link" href="add-caption.png"><img src="add-caption.png" width="402" height="874" loading="lazy" alt="Interactive prototype caption screen with abstract artwork and a specific question"></a></div>
+          <figcaption><strong>Interactive prototype</strong> I used the same artwork as our feedback screens and wrote a sample question about it.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="design">
+    <div class="kicker">Final design</div>
+    <div>
+      <h2>From an image edit to a question worth answering</h2>
+      <p>I connected <strong>Edit Photo</strong> to <strong>Add Caption</strong> and checked the transition in Figma’s Present mode. Keeping the same violet, navy, and coral artwork throughout made it easier to follow one piece from preparation to critique.</p>
+      <div class="solution">
+        <figure>
+          <div class="phones">
+            <a class="image-link" href="edit-photo.png"><img src="edit-photo.png" width="402" height="874" loading="lazy" alt="Edit Photo screen with filter thumbnails"></a>
+            <a class="image-link" href="add-caption.png"><img src="add-caption.png" width="402" height="874" loading="lazy" alt="Add Caption screen with a question about what draws the viewer’s eye"></a>
+          </div>
+          <figcaption>The artwork stays visible between editing and caption writing.</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Prepare the image</dt><dd>A large preview and filter thumbnails help artists compare treatments before moving on.</dd></div>
+          <div><dt>Ask for specific input</dt><dd>The sample caption asks what catches the viewer’s eye first. The artwork stays in view as the artist writes.</dd></div>
+          <div><dt>Choose who sees it</dt><dd>Artists can select an audience before publishing. The team’s Give Feedback screen gives reviewers prompts to respond.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="chapter" id="reflection">
+    <div class="kicker">Reflection</div>
+    <div>
+      <h2>Useful feedback starts with knowing who to ask</h2>
+      <p>I learned that artists can want critique and still prefer to ask in a familiar setting. I also saw how using one realistic example across a team prototype makes it easier to check whether screens designed by different people support the same task.</p>
+      <p>In a future usability test, I would ask artists to draft a feedback request, choose an audience, and explain who they expect will see the post. That would help me assess whether the audience decision is as clear as I intended.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Raein Seo · Aligned Design</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
