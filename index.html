@@ -7,14 +7,14 @@
 <title>Helping Artists Ask for Better Feedback | Raein Seo</title>
 <style>
 :root {
-  --ink:#211b2a; --muted:#5d5364; --paper:#fbfaf7; --line:#ded8d3;
-  --violet:#51328b; --lavender:#ece4f6; --peach:#f6dcc9;
+  --ink:#202020; --muted:#555555; --paper:#fafafa; --line:#dddddd;
+  --accent:#333333; --panel:#eeeeee; --quote:#eeeeee;
 }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
 a { color:inherit; text-underline-offset:.24em; }
-a:focus-visible, summary:focus-visible { outline:3px solid var(--violet); outline-offset:5px; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
 .wrap { width:min(1120px, calc(100% - 2 * clamp(20px,6vw,72px))); margin-inline:auto; }
 header, footer { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-block:23px; }
 header { border-bottom:1px solid var(--line); }
@@ -29,12 +29,12 @@ p { margin:.8em 0 0; max-width:64ch; }
 figure, dl, dd { margin:0; }
 img { display:block; max-width:100%; height:auto; }
 figcaption { color:var(--muted); font-size:.9rem; line-height:1.5; margin-top:12px; }
-.kicker, dt { color:var(--violet); font-size:.76rem; text-transform:uppercase; font-weight:750; letter-spacing:.12em; }
-.cover { display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,5vw,75px); align-items:center; margin-top:32px; padding:clamp(24px,5vw,64px); background:var(--lavender); }
+.kicker, dt { color:var(--accent); font-size:.76rem; text-transform:uppercase; font-weight:750; letter-spacing:.12em; }
+.cover { display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,5vw,75px); align-items:center; margin-top:32px; padding:clamp(24px,5vw,64px); background:var(--panel); }
 .cover .kicker { margin:0 0 18px; }
-.cover .intro { color:#473c53; font-size:clamp(1rem,1.7vw,1.22rem); }
+.cover .intro { color:#454545; font-size:clamp(1rem,1.7vw,1.22rem); }
 .phones { display:grid; grid-template-columns:repeat(2,minmax(0,205px)); justify-content:center; align-items:start; gap:clamp(8px,1.4vw,17px); }
-.phones img, .artifact img { border-radius:9px; box-shadow:0 6px 16px #211b2a17; }
+.phones img, .artifact img { border-radius:9px; box-shadow:0 6px 16px #20202017; }
 .cover figcaption { text-align:center; }
 .image-link { display:block; width:fit-content; max-width:100%; }
 .overview { display:grid; grid-template-columns:1fr 1fr; gap:clamp(25px,6vw,85px); padding-block:clamp(38px,6vw,72px); }
@@ -47,15 +47,15 @@ figcaption { color:var(--muted); font-size:.9rem; line-height:1.5; margin-top:12
 .split { display:grid; grid-template-columns:1.45fr 1fr; gap:clamp(20px,4vw,50px); align-items:center; }
 .note { justify-self:center; }
 .note img { width:min(100%,245px); }
-.prompt { margin:30px 0 0; padding:20px 24px; background:var(--peach); font-family:Georgia,serif; font-size:clamp(1.23rem,2.5vw,1.85rem); line-height:1.35; }
+.prompt { margin:30px 0 0; padding:20px 24px; background:var(--quote); font-family:Georgia,serif; font-size:clamp(1.23rem,2.5vw,1.85rem); line-height:1.35; }
 .evolution { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:28px; }
 .artifact { display:flex; flex-direction:column; }
-.artifact .mat { display:grid; place-items:center; background:#f1eee9; height:clamp(200px,30vw,360px); padding:12px; }
+.artifact .mat { display:grid; place-items:center; background:#f1f1f1; height:clamp(200px,30vw,360px); padding:12px; }
 .artifact .mat a { display:grid; place-items:center; width:100%; height:100%; }
 .artifact img { width:auto; max-height:calc(clamp(200px,30vw,360px) - 24px); object-fit:contain; }
 .artifact strong { display:block; color:var(--ink); }
-.solution { margin-top:24px; padding:clamp(16px,4vw,36px); background:var(--lavender); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,4vw,40px); align-items:center; }
-.solution dl div + div { margin-top:15px; padding-top:15px; border-top:1px solid #d4c5e5; }
+.solution { margin-top:24px; padding:clamp(16px,4vw,36px); background:var(--panel); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(18px,4vw,40px); align-items:center; }
+.solution dl div + div { margin-top:15px; padding-top:15px; border-top:1px solid #d4d4d4; }
 .solution dd { margin-top:3px; font-size:.92rem; }
 footer { border-top:1px solid var(--line); font-size:.85rem; }
 @media (max-width:740px) {
